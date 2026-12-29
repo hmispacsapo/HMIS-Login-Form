@@ -1,0 +1,343 @@
+
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  font-family: Arial, Helvetica, sans-serif;
+  color: #1e293b;
+  background: #f1f5f9;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+button, input, select, textarea {
+  font: inherit;
+}
+
+.page {
+  min-height: 100vh;
+  padding: 35px 15px;
+  background: #f1f5f9;
+}
+
+.form-card {
+  width: 100%;
+  max-width: 950px;
+  margin: auto;
+  padding: 30px;
+  background: white;
+  border-radius: 14px;
+  box-shadow: 0 4px 20px #0000000d;
+}
+
+.form-header {
+  text-align: center;
+  padding-bottom: 25px;
+}
+
+.brand-mark {
+  width: 55px;
+  height: 55px;
+  margin: 0 auto 15px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: #123b65;
+  color: white;
+  font-size: 30px;
+  font-weight: bold;
+}
+
+.eyebrow {
+  color: #64748b;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 1.5px;
+}
+
+.form-header h1 {
+  margin: 12px 0;
+  color: #123b65;
+  font-size: 30px;
+}
+
+.subtitle, .muted {
+  color: #64748b;
+  font-size: 14px;
+}
+
+.form-section {
+  padding: 22px 0;
+  border-top: 1px solid #e2e8f0;
+}
+
+.form-section h2 {
+  margin: 0 0 22px;
+  color: #123b65;
+  font-size: 19px;
+}
+
+.form-section h2 span {
+  display: inline-grid;
+  place-items: center;
+  width: 29px;
+  height: 29px;
+  margin-right: 8px;
+  border-radius: 50%;
+  background: #e0efff;
+  color: #123b65;
+  font-size: 14px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.field {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.field.full {
+  grid-column: 1 / -1;
+}
+
+.field label {
+  color: #334155;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.field label b {
+  color: #dc2626;
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: 11px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  background: white;
+  color: #1e293b;
+  outline: none;
+}
+
+.field textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px #2563eb18;
+}
+
+.field small {
+  color: #64748b;
+  font-size: 12px;
+}
+
+.file-name {
+  color: #166534 !important;
+}
+
+.notice {
+  margin-top: 20px;
+  padding: 16px;
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+  font-size: 14px;
+}
+
+.notice.success {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.notice.error {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.notice p {
+  margin: 7px 0;
+}
+
+.text-button {
+  padding: 7px 0;
+  border: none;
+  background: transparent;
+  color: #2563eb;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.signature-box {
+  min-height: 105px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+  border: 1px dashed #94a3b8;
+  border-radius: 8px;
+  background: #f8fafc;
+  color: #64748b;
+  cursor: pointer;
+}
+
+.signature-box img {
+  max-width: 100%;
+  max-height: 85px;
+  object-fit: contain;
+}
+
+.submit-button,
+.btn-primary {
+  width: 100%;
+  padding: 15px;
+  border: none;
+  border-radius: 8px;
+  background: #12643b;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.submit-button:hover,
+.btn-primary:hover {
+  background: #0d512f;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.form-note {
+  margin-top: 13px;
+  color: #64748b;
+  text-align: center;
+  font-size: 12px;
+}
+
+footer {
+  margin-top: 30px;
+  padding-top: 18px;
+  border-top: 1px solid #e2e8f0;
+  color: #64748b;
+  text-align: center;
+  font-size: 12px;
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 15px;
+  background: #0009;
+}
+
+.signature-modal {
+  width: 100%;
+  max-width: 650px;
+  padding: 22px;
+  border-radius: 12px;
+  background: white;
+}
+
+.signature-modal h3 {
+  margin-top: 0;
+  color: #123b65;
+}
+
+.signature-canvas {
+  display: block;
+  width: 100%;
+  height: 260px;
+  margin-top: 15px;
+  border: 1px solid #94a3b8;
+  border-radius: 7px;
+  background: white;
+  touch-action: none;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.btn {
+  flex: 1;
+  padding: 12px;
+  border: none;
+  border-radius: 7px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.btn-light {
+  background: #e2e8f0;
+  color: #334155;
+}
+
+.download-btn {
+  display: inline-block;
+  padding: 11px 16px;
+  border-radius: 7px;
+  background: #12643b;
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+@media (max-width: 650px) {
+  .page {
+    padding: 10px;
+  }
+
+  .form-card {
+    padding: 18px 14px;
+  }
+
+  .form-header h1 {
+    font-size: 23px;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .field.full {
+    grid-column: auto;
+  }
+
+  .modal-actions {
+    flex-wrap: wrap;
+  }
+
+  .signature-canvas {
+    height: 220px;
+  }
+}
