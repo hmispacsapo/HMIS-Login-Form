@@ -2,7 +2,7 @@
 import { useState, useRef, useEffect } from 'react'
 import {
   GoogleOAuthProvider,
-  useGoogleLogin,
+  GoogleLogin,
   googleLogout
 } from '@react-oauth/google'
 import './App.css'
@@ -521,7 +521,7 @@ function HMISForm() {
               </p>
 
               <div style={{ marginTop: 16 }}>
-                <useGoogleLogin
+                <GoogleLogin
                   onSuccess={handleGoogleLogin}
                   onError={() => {
                     setMessage({
