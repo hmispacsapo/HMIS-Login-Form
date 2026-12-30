@@ -2,7 +2,7 @@
 import { useState, useRef, useEffect } from 'react'
 import {
   GoogleOAuthProvider,
-  GoogleLogin,
+  useGoogleLogin,
   googleLogout
 } from '@react-oauth/google'
 import './App.css'
