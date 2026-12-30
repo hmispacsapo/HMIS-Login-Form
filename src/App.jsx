@@ -521,7 +521,7 @@ function HMISForm() {
               </p>
 
               <div style={{ marginTop: 16 }}>
-                <GoogleLogin
+                <useGoogleLogin
                   onSuccess={handleGoogleLogin}
                   onError={() => {
                     setMessage({
