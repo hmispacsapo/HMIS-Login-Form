@@ -5,6 +5,7 @@ import {
   GoogleLogin,
   googleLogout
 } from '@react-oauth/google'
+import { useGoogleLogin } from '@react-oauth/google'
 import './App.css'
 
 const GOOGLE_CLIENT_ID =
@@ -210,6 +211,40 @@ function HMISForm() {
     }))
   }
 
+const [driveToken, setDriveToken] = useState(null)
+
+const requestDriveAccess = useGoogleLogin({
+  scope: [
+    'https://www.googleapis.com/auth/drive',
+    'https://www.googleapis.com/auth/spreadsheets',
+    'https://www.googleapis.com/auth/documents'
+  ].join(' '),
+  prompt: 'consent',
+  onSuccess: (tokenResponse) => {
+    if (!tokenResponse.access_token) {
+      setDriveToken(null)
+      setMessage({
+        type: 'error',
+        text: 'Google did not return a Drive access token. Please authorize again.'
+      })
+      return
+    }
+
+    setDriveToken(tokenResponse.access_token)
+    setMessage({
+      type: 'success',
+      text: 'Google Drive, Sheets and Docs authorization successful.'
+    })
+  },
+  onError: () => {
+    setDriveToken(null)
+    setMessage({
+      type: 'error',
+      text: 'Google Drive authorization failed. Please try again.'
+    })
+  }
+})
+
   // Google login
   function handleGoogleLogin(response) {
     try {
@@ -253,6 +288,7 @@ function HMISForm() {
   function logout() {
     googleLogout()
     setUser(null)
+    setDriveToken(null)
 
     setForm(prev => ({
       ...prev,
@@ -339,6 +375,7 @@ function HMISForm() {
   // Validate application
   function validate() {
     if (!user) return 'Please sign in with Google.'
+    if (!driveToken) return 'Please authorize Google Drive, Sheets and Docs before submitting.'
 
     if (!HOSPITALS.includes(form.hospital)) {
       return 'Please select a valid hospital.'
@@ -419,7 +456,7 @@ function HMISForm() {
         mobile: form.mobile.replace(/\D/g, ''),
 
         email: user.email,
-        googleCredential: user.credential,
+        googleAccessToken: driveToken,
 
         cnicFile: {
           data: attachment,
@@ -534,18 +571,40 @@ function HMISForm() {
               </div>
             </>
           ) : (
-            <div className="notice success">
-              <strong>Google account verified</strong>
-              <p>{user.email}</p>
+            <>
+              <div className="notice success">
+                <strong>Google account verified</strong>
+                <p>{user.email}</p>
 
-              <button
-                type="button"
-                className="text-button"
-                onClick={logout}
-              >
-                Sign out
-              </button>
-            </div>
+                <button
+                  type="button"
+                  className="text-button"
+                  onClick={logout}
+                >
+                  Sign out
+                </button>
+              </div>
+
+              <div className="notice" style={{ marginTop: 12 }}>
+                <strong>
+                  {driveToken ? 'Google services authorized' : 'Google Drive authorization required'}
+                </strong>
+                <p>
+                  {driveToken
+                    ? 'Drive, Google Sheets and Google Docs are connected.'
+                    : 'Authorize access so the application can upload files, generate the PDF and save the record to your Google Sheet.'}
+                </p>
+                {!driveToken && (
+                  <button
+                    type="button"
+                    className="btn btn-primary"
+                    onClick={() => requestDriveAccess()}
+                  >
+                    Authorize Google Drive & Sheets
+                  </button>
+                )}
+              </div>
+            </>
           )}
         </section>
 
